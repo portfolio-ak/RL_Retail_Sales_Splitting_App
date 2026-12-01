@@ -1,0 +1,53 @@
+/* ==========================================================================
+   client/css/theme.css: SHARED LOOK FOR EVERY PAGE
+   --------------------------------------------------------------------------
+   Contents
+     1. Colour + font variables (change the brand here)
+     2. Page basics
+     3. Top bar
+     4. Panels (the rounded dark cards)
+     5. Avatars (coloured initials; 8 colour classes, no inline styles)
+     6. Dropdowns
+   Loaded after Bootstrap so these rules win.
+   ========================================================================== */
+
+/* 1. Variables ---------------------------------------------------------------- */
+:root {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --text: #f2f2f2;
+  --muted: #a8a8a8;
+  --rule: #e8e8e8;
+  --serif: "Times New Roman", Georgia, "Iowan Old Style", serif;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+}
+
+/* 2. Page basics -------------------------------------------------------------- */
+body { background: var(--bg); color: var(--text); font-size: 1.05rem; }
+.serif { font-family: var(--serif); font-weight: 400; }
+.container-narrow { max-width: 720px; margin: 0 auto; padding: 0 1rem; }
+
+/* 3. Top bar ------------------------------------------------------------------ */
+.topbar { background: #232323; padding: .85rem 0; border-bottom: 1px solid #000; }
+.topbar-title { font-size: 1.25rem; font-weight: 600; }
+.topbar-title small { font-size: .9rem; }
+.topbar-icon { color: var(--text); font-size: 1.4rem; text-decoration: none; }
+
+/* 4. Panels ------------------------------------------------------------------- */
+.panel { background: var(--surface); border-radius: .75rem; padding: 1rem; }
+.panel-label { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; font-weight: 600; }
+
+/* 5. Avatars ------------------------------------------------------------------
+   Each associate gets one of eight colours, picked in JS from their id
+   (utils.js → avatarClass). Classes instead of style="" keep the CSP strict. */
+.avatar { display: inline-flex; width: 1.6rem; height: 1.6rem; border-radius: 50%; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 700; color: #111; margin-right: .4rem; flex: none; }
+.avatar-c0 { background: #f2a7a7; } .avatar-c1 { background: #f5c48e; } .avatar-c2 { background: #e9e38b; } .avatar-c3 { background: #a8e3a1; }
+.avatar-c4 { background: #95dbe0; } .avatar-c5 { background: #a7bff5; } .avatar-c6 { background: #c9a9f2; } .avatar-c7 { background: #f0a9d6; }
+
+/* 6. Dropdowns ---------------------------------------------------------------- */
+.dropdown-menu { max-height: 60vh; overflow-y: auto; --bs-dropdown-link-active-bg: #3a3a3a; --bs-dropdown-link-active-color: #fff; }
+.dropdown-item { padding: .6rem 1rem; }
+.dropdown-item.active::after { content: "\F26E"; font-family: "bootstrap-icons"; margin-left: auto; padding-left: 1rem; }

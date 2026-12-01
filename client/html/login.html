@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  client/html/login.html: SIGN-IN
+  ---------------------------------------------------------------------------
+  Each store device signs in once with an access code:
+    register code → checkout
+    manager code  → checkout + reports
+  Behaviour: /js/login.js. The code is sent over HTTPS (in production) and the
+  server answers with an httpOnly cookie that page scripts cannot read.
+-->
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <title>Sign in · Raltherin</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <main class="login-wrap">
+    <form id="loginForm" class="panel login-card" novalidate>
+      <h1 class="serif login-title">Raltherin</h1>
+      <p class="text-body-secondary mb-4">Sign in this device to start ringing up sales.</p>
+
+      <label for="code" class="panel-label">Access code</label>
+      <input id="code" name="code" type="password" class="form-control form-control-lg" autocomplete="current-password" required maxlength="200" autofocus>
+
+      <div id="loginError" class="text-danger small mt-2 d-none" role="alert"></div>
+
+      <button type="submit" id="loginBtn" class="btn btn-light btn-lg w-100 mt-4 fw-semibold">Sign in</button>
+      <p class="form-text mt-3 mb-0">Ask your manager for the store's access code.</p>
+    </form>
+  </main>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

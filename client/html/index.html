@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--
+  client/html/index.html: CHECKOUT SCREEN
+  ---------------------------------------------------------------------------
+  Layout (top to bottom):
+    1. Top bar          reports link, title, item count, sign out
+    2. Ringing up       who is running the register (default seller for new items)
+    3. Add item         scan or search box with a results list
+    4. Cart             one card per item (photo, details, Item Total, "Sold by" pill)
+    5. Commission split live per-salesperson totals
+    6. Also helped      recognition-only helpers (dropdown of names)
+    7. Totals           subtotal, tax, total, Complete sale button
+  All behaviour lives in /js/checkout.js. This file only holds structure.
+  No inline <script> or style="" attributes: the Content Security Policy forbids them.
+-->
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <title>Raltherin Checkout</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/checkout.css">
+</head>
+<body>
+  <!-- 1. Top bar -->
+  <header class="topbar sticky-top">
+    <div class="container-narrow d-flex align-items-center gap-3">
+      <a href="/reports" class="topbar-icon" id="reportsLink" title="Commission reports" aria-label="Commission reports"><i class="bi bi-bar-chart-line"></i></a>
+      <h1 class="topbar-title flex-grow-1 text-truncate mb-0" id="pageTitle">Checkout</h1>
+      <span class="badge rounded-pill text-bg-secondary" id="cartCount">0 items</span>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="signOutBtn" title="Sign out" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+    </div>
+  </header>
+
+  <main class="container-narrow pb-5">
+    <!-- 2. Who is ringing up -->
+    <section class="panel mt-3">
+      <label for="primarySelect" class="panel-label">Ringing up</label>
+      <select id="primarySelect" class="form-select form-select-lg"></select>
+      <div class="form-text">New items are credited to this person. Change any item below with “Sold by”.</div>
+    </section>
+
+    <!-- 3. Add item -->
+    <section class="panel mt-3 position-relative">
+      <label for="productSearch" class="panel-label">Add item</label>
+      <div class="input-group input-group-lg">
+        <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+        <input id="productSearch" type="search" class="form-control" placeholder="Scan or search SKU, style # or name" autocomplete="off" maxlength="50">
+      </div>
+      <div id="searchResults" class="list-group search-results shadow d-none"></div>
+    </section>
+
+    <!-- 4. Cart -->
+    <section id="cart" class="mt-2" aria-live="polite"></section>
+    <div id="emptyCart" class="empty-cart text-center">
+      <i class="bi bi-bag fs-1 d-block mb-2"></i>
+      Scan or search for an item to start the sale.
+    </div>
+
+    <!-- 5. Commission split -->
+    <section id="commissionPanel" class="panel mt-3 d-none">
+      <div class="panel-label">Commission split</div>
+      <div id="commissionList"></div>
+    </section>
+
+    <!-- 6. Helpers: recognition only -->
+    <section id="helpersPanel" class="panel mt-3 d-none">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="panel-label mb-0">Also helped</div>
+          <div class="form-text mt-0">Recognition only, no commission</div>
+        </div>
+        <div class="dropdown">
+          <button type="button" class="btn btn-outline-light btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" id="addHelperBtn">
+            <i class="bi bi-person-plus"></i> Add helper
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" id="helperMenu"></ul>
+        </div>
+      </div>
+      <div id="helperChips" class="d-flex flex-wrap gap-2 mt-2"></div>
+    </section>
+
+    <!-- 7. Totals -->
+    <section id="totalsPanel" class="totals mt-3 d-none">
+      <div class="d-flex justify-content-between"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div class="d-flex justify-content-between"><span>Tax <span id="taxRateLabel" class="text-body-secondary"></span></span><span id="tax">$0.00</span></div>
+      <div class="d-flex justify-content-between total-row"><span>Total</span><span id="total">$0.00</span></div>
+      <button type="button" id="completeBtn" class="btn btn-light btn-lg w-100 mt-3 fw-semibold">Complete sale</button>
+    </section>
+  </main>
+
+  <!-- Sale-complete dialog -->
+  <div class="modal fade" id="doneModal" tabindex="-1" aria-labelledby="doneTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h2 class="modal-title fs-5 serif" id="doneTitle"><i class="bi bi-check-circle me-2 text-success"></i>Sale complete</h2>
+        </div>
+        <div class="modal-body" id="doneBody"></div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light w-100" data-bs-dismiss="modal">Start next sale</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error toast -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="errToast" class="toast text-bg-danger border-0" role="alert" aria-live="assertive">
+      <div class="d-flex"><div class="toast-body" id="errMsg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/commission.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

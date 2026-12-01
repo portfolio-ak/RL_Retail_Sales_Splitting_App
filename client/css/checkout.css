@@ -1,0 +1,65 @@
+/* ==========================================================================
+   client/css/checkout.css: CHECKOUT SCREEN ONLY
+   --------------------------------------------------------------------------
+   Contents
+     1. Search results list
+     2. Line items (mirrors the order-confirmation layout: white photo tile,
+        serif name, detail lines, bold Item Total, dotted divider)
+     3. Quantity stepper
+     4. "Sold by" pill + remove button
+     5. Commission split rows
+     6. Helper chips
+     7. Totals
+     8. Phone layout
+   ========================================================================== */
+
+/* 1. Search results --------------------------------------------------------- */
+.search-results { position: absolute; left: 1rem; right: 1rem; z-index: 20; max-height: 340px; overflow-y: auto; }
+.search-results .list-group-item { background: var(--surface-2); color: var(--text); border-color: #333; }
+.search-results .list-group-item:hover, .search-results .list-group-item.active { background: #333; }
+.result-thumb { flex: none; width: 52px; height: 52px; background: #fff; display: flex; align-items: center; justify-content: center; color: #999; }
+.result-thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+/* 2. Line items --------------------------------------------------------------- */
+.line-item { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 1.5rem; padding: 1.75rem 0; }
+.line-item + .line-item { border-top: 4px dotted var(--rule); }
+.thumb { background: #fff; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb .placeholder-icon { color: #9a9a9a; font-size: 3rem; }
+.item-name { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; margin-bottom: .9rem; }
+.item-meta { margin: 0 0 .35rem; color: #e6e6e6; }
+.item-total { font-weight: 700; margin-top: 1rem; font-size: 1.1rem; }
+
+/* 3. Quantity stepper --------------------------------------------------------- */
+.qty-stepper { display: inline-flex; align-items: center; gap: .25rem; vertical-align: middle; }
+.qty-stepper button { width: 2rem; height: 2rem; padding: 0; line-height: 1; }
+.qty-stepper span { min-width: 2.25rem; text-align: center; }
+
+/* 4. Sold-by pill ------------------------------------------------------------- */
+.sold-by { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.sold-by .btn { border-radius: 999px; padding: .4rem .9rem; }
+.earns { color: var(--muted); font-size: .9rem; }
+.remove-btn { color: var(--muted); background: none; border: 0; padding: .25rem; }
+.remove-btn:hover { color: #ff6b6b; }
+
+/* 5. Commission split --------------------------------------------------------- */
+.split-row { display: flex; align-items: center; justify-content: space-between; padding: .5rem 0; }
+.split-row + .split-row { border-top: 1px solid #2f2f2f; }
+.split-row small { color: var(--muted); }
+
+/* 6. Helper chips ------------------------------------------------------------- */
+.helper-chip { background: var(--surface-2); border: 1px solid #3a3a3a; border-radius: 999px; padding: .3rem .4rem .3rem .3rem;
+  display: inline-flex; align-items: center; }
+.helper-chip button { background: none; border: 0; color: var(--muted); margin-left: .25rem; }
+
+/* 7. Totals ------------------------------------------------------------------- */
+.totals { padding: 1rem; border-top: 4px dotted var(--rule); }
+.totals > div { padding: .25rem 0; }
+.total-row { font-weight: 700; font-size: 1.35rem; border-top: 1px solid #333; margin-top: .5rem; padding-top: .75rem !important; }
+.empty-cart { color: var(--muted); padding: 3rem 1rem; }
+
+/* 8. Phones ------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .line-item { grid-template-columns: 40% 1fr; gap: 1rem; }
+  .item-name { font-size: 1.3rem; }
+}
